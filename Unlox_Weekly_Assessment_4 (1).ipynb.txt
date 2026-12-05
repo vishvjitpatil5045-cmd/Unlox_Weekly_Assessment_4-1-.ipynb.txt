@@ -1,0 +1,569 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "id": "75dd034d",
+      "metadata": {
+        "id": "75dd034d"
+      },
+      "source": [
+        "# Weekly Assessment 4\n",
+        "**Name:**\n",
+        "\n",
+        "**Course / Batch:**"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from google.colab import drive\n",
+        "drive.mount('/content/drive')"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "x4ZnKvFOSdK4",
+        "outputId": "8604e289-3065-4ad4-d4d1-25e2567264bb"
+      },
+      "id": "x4ZnKvFOSdK4",
+      "execution_count": 11,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Mounted at /content/drive\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "9f06cea8",
+      "metadata": {
+        "id": "9f06cea8"
+      },
+      "source": [
+        "## Q1. Explain the break, continue, and pass statements with examples.\n",
+        "\n",
+        "- `break` exits the loop immediately.\n",
+        "- `continue` skips the rest of the current iteration and moves to the next one.\n",
+        "- `pass` does nothing. It is a placeholder where a statement is required."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "id": "f4db8e90",
+      "metadata": {
+        "execution": {
+          "iopub.execute_input": "2026-12-05T17:34:11.267243Z",
+          "iopub.status.busy": "2026-12-05T17:34:11.267118Z",
+          "iopub.status.idle": "2026-12-05T17:34:11.274674Z",
+          "shell.execute_reply": "2026-12-05T17:34:11.273871Z"
+        },
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "f4db8e90",
+        "outputId": "c8698d32-2cd5-4dcd-ab40-319fb51d1fd1"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "break:\n",
+            "1\n",
+            "2\n",
+            "continue:\n",
+            "1\n",
+            "2\n",
+            "4\n",
+            "5\n",
+            "pass:\n",
+            "1\n",
+            "2\n",
+            "3\n",
+            "4\n",
+            "5\n"
+          ]
+        }
+      ],
+      "source": [
+        "print(\"break:\")\n",
+        "for i in range(1, 6):\n",
+        "    if i == 3:\n",
+        "        break\n",
+        "    print(i)\n",
+        "\n",
+        "print(\"continue:\")\n",
+        "for i in range(1, 6):\n",
+        "    if i == 3:\n",
+        "        continue\n",
+        "    print(i)\n",
+        "\n",
+        "print(\"pass:\")\n",
+        "for i in range(1, 6):\n",
+        "    if i == 3:\n",
+        "        pass  # nothing happens\n",
+        "    print(i)"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "1d398ddd",
+      "metadata": {
+        "id": "1d398ddd"
+      },
+      "source": [
+        "## Q2. Convert Celsius temperatures to Fahrenheit using map().\n",
+        "\n",
+        "`map()` applies a function to every item. Formula: F = C × 9/5 + 32."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 2,
+      "id": "696011a6",
+      "metadata": {
+        "execution": {
+          "iopub.execute_input": "2026-12-05T17:34:11.276147Z",
+          "iopub.status.busy": "2026-12-05T17:34:11.275998Z",
+          "iopub.status.idle": "2026-12-05T17:34:11.279744Z",
+          "shell.execute_reply": "2026-12-05T17:34:11.278947Z"
+        },
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "696011a6",
+        "outputId": "b7197160-1688-4521-c2b2-66f637c12b46"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Celsius: [0, 20, 37, 100]\n",
+            "Fahrenheit: [32.0, 68.0, 98.6, 212.0]\n"
+          ]
+        }
+      ],
+      "source": [
+        "celsius = [0, 20, 37, 100]\n",
+        "fahrenheit = list(map(lambda c: c * 9 / 5 + 32, celsius))\n",
+        "print(\"Celsius:\", celsius)\n",
+        "print(\"Fahrenheit:\", fahrenheit)"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "769cf05b",
+      "metadata": {
+        "id": "769cf05b"
+      },
+      "source": [
+        "## Q3. Find the second smallest element in a list.\n",
+        "\n",
+        "`set()` removes duplicates and `sorted()` arranges the values, so index 1 is the second smallest."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 3,
+      "id": "d6a81508",
+      "metadata": {
+        "execution": {
+          "iopub.execute_input": "2026-12-05T17:34:11.281602Z",
+          "iopub.status.busy": "2026-12-05T17:34:11.281447Z",
+          "iopub.status.idle": "2026-12-05T17:34:11.285497Z",
+          "shell.execute_reply": "2026-12-05T17:34:11.284624Z"
+        },
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "d6a81508",
+        "outputId": "49a36ef4-dc4e-4488-c392-c66eca33a0c5"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Second smallest: 5\n"
+          ]
+        }
+      ],
+      "source": [
+        "numbers = [12, 5, 8, 5, 20, 3, 3]\n",
+        "unique = sorted(set(numbers))\n",
+        "if len(unique) < 2:\n",
+        "    print(\"There is no second smallest element\")\n",
+        "else:\n",
+        "    print(\"Second smallest:\", unique[1])"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "d546aad3",
+      "metadata": {
+        "id": "d546aad3"
+      },
+      "source": [
+        "## Q4. Check if a year is a leap year.\n",
+        "\n",
+        "A leap year is divisible by 400, or divisible by 4 but not by 100."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 4,
+      "id": "a77b04a4",
+      "metadata": {
+        "execution": {
+          "iopub.execute_input": "2026-12-05T17:34:11.287106Z",
+          "iopub.status.busy": "2026-12-05T17:34:11.286956Z",
+          "iopub.status.idle": "2026-12-05T17:34:11.290509Z",
+          "shell.execute_reply": "2026-12-05T17:34:11.289606Z"
+        },
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "a77b04a4",
+        "outputId": "438540df-b11d-4bb0-8083-cd99fe31f0d1"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "1900 is not a leap year\n",
+            "2000 is a leap year\n",
+            "2024 is a leap year\n",
+            "2026 is not a leap year\n"
+          ]
+        }
+      ],
+      "source": [
+        "def is_leap(year):\n",
+        "    return year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)\n",
+        "\n",
+        "for year in [1900, 2000, 2024, 2026]:\n",
+        "    print(year, \"is a leap year\" if is_leap(year) else \"is not a leap year\")"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "8419dab4",
+      "metadata": {
+        "id": "8419dab4"
+      },
+      "source": [
+        "## Q5. Reverse a dictionary (keys become values and vice versa).\n",
+        "\n",
+        "Use a dictionary comprehension. Values must be unique and hashable. If values repeat, group the keys in a list."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 5,
+      "id": "1a84579f",
+      "metadata": {
+        "execution": {
+          "iopub.execute_input": "2026-12-05T17:34:11.291986Z",
+          "iopub.status.busy": "2026-12-05T17:34:11.291836Z",
+          "iopub.status.idle": "2026-12-05T17:34:11.295438Z",
+          "shell.execute_reply": "2026-12-05T17:34:11.294618Z"
+        },
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "1a84579f",
+        "outputId": "b21172de-8f47-4526-d59c-943e32ddea7c"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "{1: 'a', 2: 'b', 3: 'c'}\n",
+            "{80: ['Amit', 'Ravi'], 90: ['Neha']}\n"
+          ]
+        }
+      ],
+      "source": [
+        "original = {\"a\": 1, \"b\": 2, \"c\": 3}\n",
+        "reversed_dict = {value: key for key, value in original.items()}\n",
+        "print(reversed_dict)\n",
+        "\n",
+        "marks = {\"Amit\": 80, \"Neha\": 90, \"Ravi\": 80}\n",
+        "grouped = {}\n",
+        "for name, score in marks.items():\n",
+        "    grouped.setdefault(score, []).append(name)\n",
+        "print(grouped)"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "eeddc0c3",
+      "metadata": {
+        "id": "eeddc0c3"
+      },
+      "source": [
+        "## Q6. Demonstrate any() and all() on a list of booleans.\n",
+        "\n",
+        "`any()` returns True if at least one item is true. `all()` returns True only if every item is true. For an empty list, `any()` is False and `all()` is True."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 6,
+      "id": "425d40ae",
+      "metadata": {
+        "execution": {
+          "iopub.execute_input": "2026-12-05T17:34:11.296837Z",
+          "iopub.status.busy": "2026-12-05T17:34:11.296670Z",
+          "iopub.status.idle": "2026-12-05T17:34:11.300047Z",
+          "shell.execute_reply": "2026-12-05T17:34:11.299334Z"
+        },
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "425d40ae",
+        "outputId": "f30ad60a-dadc-4216-fb50-f9ae8d82deda"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[True, True, True] -> any: True | all: True\n",
+            "[True, False, True] -> any: True | all: False\n",
+            "[False, False, False] -> any: False | all: False\n",
+            "[] -> any: False | all: True\n"
+          ]
+        }
+      ],
+      "source": [
+        "for values in [[True, True, True], [True, False, True], [False, False, False], []]:\n",
+        "    print(values, \"-> any:\", any(values), \"| all:\", all(values))"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "d6a5f14e",
+      "metadata": {
+        "id": "d6a5f14e"
+      },
+      "source": [
+        "## Q7. Flatten a nested list.\n",
+        "\n",
+        "A list comprehension loops through each sublist and then each item. This handles one level of nesting."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 7,
+      "id": "8d5da2f0",
+      "metadata": {
+        "execution": {
+          "iopub.execute_input": "2026-12-05T17:34:11.301660Z",
+          "iopub.status.busy": "2026-12-05T17:34:11.301485Z",
+          "iopub.status.idle": "2026-12-05T17:34:11.304548Z",
+          "shell.execute_reply": "2026-12-05T17:34:11.303910Z"
+        },
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "8d5da2f0",
+        "outputId": "6d716331-aa71-4c9b-fdc2-082143aca7c6"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "[1, 2, 3, 4]\n"
+          ]
+        }
+      ],
+      "source": [
+        "nested = [[1, 2], [3, 4]]\n",
+        "flat = [item for sublist in nested for item in sublist]\n",
+        "print(flat)"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "f2933a0f",
+      "metadata": {
+        "id": "f2933a0f"
+      },
+      "source": [
+        "## Q8. Difference between append() and extend().\n",
+        "\n",
+        "- `append(x)` adds `x` as a single element, even if it is a list.\n",
+        "- `extend(iterable)` adds each element of the iterable separately."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 8,
+      "id": "7cbd18ad",
+      "metadata": {
+        "execution": {
+          "iopub.execute_input": "2026-12-05T17:34:11.305954Z",
+          "iopub.status.busy": "2026-12-05T17:34:11.305768Z",
+          "iopub.status.idle": "2026-12-05T17:34:11.309411Z",
+          "shell.execute_reply": "2026-12-05T17:34:11.308553Z"
+        },
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "7cbd18ad",
+        "outputId": "00fcf788-7db9-46a3-c696-6f027271dbd0"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "append: [1, 2, [3, 4]]\n",
+            "extend: [1, 2, 3, 4]\n"
+          ]
+        }
+      ],
+      "source": [
+        "a = [1, 2]\n",
+        "a.append([3, 4])\n",
+        "print(\"append:\", a)\n",
+        "\n",
+        "b = [1, 2]\n",
+        "b.extend([3, 4])\n",
+        "print(\"extend:\", b)"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "113c970d",
+      "metadata": {
+        "id": "113c970d"
+      },
+      "source": [
+        "## Q9. Find the longest word in a sentence.\n",
+        "\n",
+        "Remove punctuation, split into words, and use `max()` with `key=len`. If there is a tie, the first longest word is returned."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 9,
+      "id": "bf087558",
+      "metadata": {
+        "execution": {
+          "iopub.execute_input": "2026-12-05T17:34:11.310940Z",
+          "iopub.status.busy": "2026-12-05T17:34:11.310766Z",
+          "iopub.status.idle": "2026-12-05T17:34:11.314227Z",
+          "shell.execute_reply": "2026-12-05T17:34:11.313357Z"
+        },
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "bf087558",
+        "outputId": "12238edf-ac74-4291-94c8-bfbf72f430e5"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Longest word: programming\n",
+            "Length: 11\n"
+          ]
+        }
+      ],
+      "source": [
+        "import string\n",
+        "\n",
+        "sentence = \"Python programming is easy, powerful and enjoyable.\"\n",
+        "words = sentence.translate(str.maketrans(\"\", \"\", string.punctuation)).split()\n",
+        "longest = max(words, key=len)\n",
+        "print(\"Longest word:\", longest)\n",
+        "print(\"Length:\", len(longest))"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "b22490bb",
+      "metadata": {
+        "id": "b22490bb"
+      },
+      "source": [
+        "## Q10. Find the 3 most common items using collections.Counter.\n",
+        "\n",
+        "`Counter` counts each item, and `most_common(3)` returns the top three with their counts."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 10,
+      "id": "9a980c14",
+      "metadata": {
+        "execution": {
+          "iopub.execute_input": "2026-12-05T17:34:11.315696Z",
+          "iopub.status.busy": "2026-12-05T17:34:11.315549Z",
+          "iopub.status.idle": "2026-12-05T17:34:11.318907Z",
+          "shell.execute_reply": "2026-12-05T17:34:11.318104Z"
+        },
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "9a980c14",
+        "outputId": "16933803-6dc9-4b1d-f1c3-7525a6fc672b"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "apple : 4\n",
+            "banana : 3\n",
+            "mango : 2\n"
+          ]
+        }
+      ],
+      "source": [
+        "from collections import Counter\n",
+        "\n",
+        "items = [\"apple\", \"banana\", \"apple\", \"mango\", \"banana\", \"apple\", \"orange\", \"mango\", \"banana\", \"apple\"]\n",
+        "for item, count in Counter(items).most_common(3):\n",
+        "    print(item, \":\", count)"
+      ]
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Python 3",
+      "language": "python",
+      "name": "python3"
+    },
+    "language_info": {
+      "codemirror_mode": {
+        "name": "ipython",
+        "version": 3
+      },
+      "file_extension": ".py",
+      "mimetype": "text/x-python",
+      "name": "python",
+      "nbconvert_exporter": "python",
+      "pygments_lexer": "ipython3",
+      "version": "3.13.18"
+    },
+    "colab": {
+      "provenance": []
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
